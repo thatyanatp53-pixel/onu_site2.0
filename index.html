@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relações Internacionais da América Central - ONU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'un-blue': '#0072bc',
+                        'un-dark-blue': '#1b365d',
+                        'un-light-blue': '#009edb',
+                        'economic-green': '#27ae60',
+                        'political-red': '#e74c3c',
+                        'cultural-gold': '#f39c12',
+                        'security-purple': '#8e44ad',
+                        'development-orange': '#e67e22'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            color: #2d3748;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            scroll-behavior: smooth;
+        }
+        
+        .hero-pattern {
+            background: linear-gradient(125deg, rgba(27, 54, 93, 0.95) 0%, rgba(0, 114, 188, 0.92) 100%), 
+                        url('https://placehold.co/1920x1080/1b365d/ffffff?text=Relações+Internacionais+América+Central') center/cover;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0072bc 0%, #1b365d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .hover-3d {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .hover-3d:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.2);
+        }
+        
+        .organization-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+        }
+        
+        .organization-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+            border-color: #0072bc;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 2rem;
+            margin-left: 4rem;
+            border-left: 4px solid #0072bc;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(15px);
+            background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -1.2rem;
+            top: 2rem;
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, #0072bc 0%, #009edb 100%);
+            border-radius: 50%;
+            border: 5px solid #f7fafc;
+            box-shadow: 0 0 0 4px #0072bc;
+        }
+        
+        .stats-counter {
+            font-variant-numeric: tabular-nums;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0072bc 0%, #1b365d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .country-flag {
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .country-flag:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .diplomacy-badge {
+            background: linear-gradient(135deg, #0072bc 0%, #009edb 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-2xl sticky top-0 z-50 backdrop-blur-md bg-white/95">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-18 h-18 bg-gradient-to-r from-un-blue to-un-dark-blue rounded-full flex items-center justify-center mr-5 shadow-xl">
+                        <span class="text-white text-3xl font-bold">UN</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-black gradient-text">RELAÇÕES INTERNACIONAIS</h1>
+                        <p class="text-sm font-medium text-gray-600">América Central - Cooperação Diplomática</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden xl:flex space-x-10">
+                    <a href="#organizacoes" class="text-gray-700 hover:text-un-blue font-semibold transition-all duration-300 text-lg">Organizações</a>
+                    <a href="#bilaterais" class="text-gray-700 hover:text-un-blue font-semibold transition-all duration-300 text-lg">Relações Bilaterais</a>
+                    <a href="#politica" class="text-gray-700 hover:text-un-blue font-semibold transition-all duration-300 text-lg">Política Externa</a>
+                    <a href="#multilateralismo" class="text-gray-700 hover:text-un-blue font-semibold transition-all duration-300 text-lg">Multilateralismo</a>
+                    <a href="#economia" class="text-gray-700 hover:text-un-blue font-semibold transition-all duration-300 text-lg">Economia</a>
+                    <a href="#seguranca" class="text-gray-700 hover:text-un-blue font-semibold transition-all duration-300 text-lg">Segurança</a>
+                    <a href="#desafios" class="text-gray-700 hover:text-un-blue font-semibold transition-all duration-300 text-lg">Desafios</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="bg-un-blue text-white px-8 py-3 rounded-xl hover:bg-un-dark-blue transition-all duration-300 shadow-lg hover:shadow-xl font-semibold">
+                        <i class="fas fa-download mr-2"></i>Relatórios
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern text-white py-40 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-un-dark-blue opacity-30"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-7xl md:text-9xl font-black mb-8 leading-tight">
+                    <span class="block">AMÉRICA CENTRAL</span>
+                    <span class="block text-4xl md:text-6xl font-light mt-6 opacity-95">NAS RELAÇÕES INTERNACIONAIS</span>
+                </h1>
+                
+                <p class="text-2xl md:text-3xl mb-16 text-blue-100 leading-relaxed max-w-5xl mx-auto">
+                    Uma análise abrangente da posição estratégica, acordos multilaterais e cooperação diplomática 
+                    dos sete países centro-americanos no cenário global contemporâneo
+                </p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto mb-16">
+                    <div class="glass-card p-6 rounded-2xl text-center">
+                        <div class="text-4xl font-bold mb-2">50+</div>
+                        <div class="text-sm opacity-90">Acordos Internacionais</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center">
+                        <div class="text-4xl font-bold mb-2">30+</div>
+                        <div class="text-sm opacity-90">Organizações</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center">
+                        <div class="text-4xl font-bold mb-2">100+</div>
+                        <div class="text-sm opacity-90">Missões Diplomáticas</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center">
+                        <div class="text-4xl font-bold mb-2">$150B+</div>
+                        <div class="text-sm opacity-90">Comércio Exterior</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizações Internacionais -->
+    <section id="organizacoes" class="py-28 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-black mb-6 gradient-text">ORGANIZAÇÕES INTERNACIONAIS</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    A América Central participa ativamente de diversas organizações internacionais que moldam 
+                    as relações diplomáticas e a cooperação regional
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 mb-20">
+                <!-- SICA -->
+                <div class="organization-card hover-3d">
+                    <div class="flex items-start mb-6">
+                        <div class="w-20 h-20 bg-un-blue rounded-2xl flex items-center justify-center text-white text-3xl mr-6">
+                            SICA
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-un-dark-blue">Sistema de Integração Centroamericana</h3>
+                            <p class="text-un-blue font-semibold">Desde 1991</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Principal mecanismo de integração regional, promovendo a cooperação política, económica e social entre 
+                        Belize, Costa Rica, El Salvador, Guatemala, Honduras, Nicarágua, Panamá e República Dominicana.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <h4 class="font-semibold text-un-dark-blue mb-2">Principais Órgãos</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Reunião de Presidentes</li>
+                                <li>• Conselho de Ministros</li>
+                                <li>• Parlamento Centroamericano</li>
+                                <li>• Corte Centroamericana de Justiça</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-un-dark-blue mb-2">Programas</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Aliança para Prosperidade</li>
+                                <li>• Estratégia de Segurança</li>
+                                <li>• Integração Económica</li>
+                                <li>• Desenvolvimento Sustentável</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OEA -->
+                <div class="organization-card hover-3d">
+                    <div class="flex items-start mb-6">
+                        <div class="w-20 h-20 bg-red-600 rounded-2xl flex items-center justify-center text-white text-3xl mr-6">
+                            OEA
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-un-dark-blue">Organização dos Estados Americanos</h3>
+                            <p class="text-red-600 font-semibold">Membros desde 1948-1991</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Todos os países centro-americanos são membros ativos da OEA, participando nas iniciativas de 
+                        democracia, direitos humanos, segurança e desenvolvimento hemisférico.
+                    </p>
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-un-dark-blue mb-3">Contribuições Regionais</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="bg-red-50 p-3 rounded-lg">
+                                <div class="font-semibold text-red-700">Missões de Observação</div>
+                                <div class="text-red-600">Eleições e processos democráticos</div>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded-lg">
+                                <div class="font-semibold text-blue-700">Comissões</div>
+                                <div class="text-blue-600">Direitos Humanos e Democracia</div>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg">
+                                <div class="font-semibold text-green-700">Desenvolvimento</div>
+                                <div class="text-green-600">Programas sociais e económicos</div>
+                            </div>
+                            <div class="bg-purple-50 p-3 rounded-lg">
+                                <div class="font-semibold text-purple-700">Segurança</div>
+                                <div class="text-purple-600">Cooperação em segurança</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outras Organizações -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- ONU -->
+                <div class="organization-card hover-3d">
+                    <div class="flex items-start mb-6">
+                        <div class="w-20 h-20 bg-un-blue rounded-2xl flex items-center justify-center text-white text-3xl mr-6">
+                            ONU
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-un-dark-blue">Organização das Nações Unidas</h3>
+                            <p class="text-un-blue font-semibold">Membros desde 1945-1991</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Todos os países centro-americanos são membros da ONU, participando ativamente nas assembleias gerais 
+                        e contribuindo para as agendas de desenvolvimento sustentável e paz mundial.
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-un-dark-blue mb-2">Agências da ONU na Região</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• PNUD - Programa das Nações Unidas para o Desenvolvimento</li>
+                            <li>• UNICEF - Fundo das Nações Unidas para a Infância</li>
+                            <li>• FAO - Organização para Alimentação e Agricultura</li>
+                            <li>• OMS - Organização Mundial da Saúde</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- BID -->
+                <div class="organization-card hover-3d">
+                    <div class="flex items-start mb-6">
+                        <div class="w-20 h-20 bg-green-600 rounded-2xl flex items-center justify-center text-white text-3xl mr-6">
+                            BID
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-un-dark-blue">Banco Interamericano de Desenvolvimento</h3>
+                            <p class="text-green-600 font-semibold">Desde 1959</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Principal fonte de financiamento multilateral para projetos de desenvolvimento na região, 
+                        com investimentos em infraestrutura, educação, saúde e desenvolvimento social.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="font-semibold text-green-700">Investimentos</div>
+                            <div class="text-green-600">$15B+ na região</div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <div class="font-semibold text-blue-700">Projetos</div>
+                            <div class="text-blue-600">300+ em execução</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OMC -->
+                <div class="organization-card hover-3d">
+                    <div class="flex items-start mb-6">
+                        <div class="w-20 h-20 bg-purple-600 rounded-2xl flex items-center justify-center text-white text-3xl mr-6">
+                            OMC
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-un-dark-blue">Organização Mundial do Comércio</h3>
+                            <p class="text-purple-600 font-semibold">Membros desde 1995</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Os países centro-americanos participam ativamente da OMC, defendendo seus interesses comerciais 
+                        e promovendo regras comerciais justas e equilibradas.
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-un-dark-blue mb-2">Participação em Grupos</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• Grupo dos 90 - Países em desenvolvimento</li>
+                            <li>• Aliança para as Negociações Comerciais</li>
+                            <li>• Coordenação de posições regionais</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Relações Bilaterais -->
+    <section id="bilaterais" class="py-28 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-black mb-6 gradient-text">RELAÇÕES BILATERAIS</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    A América Central mantém relações bilaterais estratégicas com diversos países e blocos regionais, 
+                    destacando-se as parcerias com Estados Unidos, União Europeia e países latino-americanos
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 mb-20">
+                <!-- Relações com EUA -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl hover-3d">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-blue-600 rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                            US
+                        </div>
+                        <h3 class="text-3xl font-bold text-un-dark-blue">Estados Unidos</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <span class="diplomacy-badge bg-gradient-to-r from-red-600 to-blue-600">Parceria Estratégica</span>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        As relações entre a América Central e os Estados Unidos são historicamente estreitas, 
+                        abrangendo cooperação em segurança, comércio, migração e desenvolvimento.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-un-dark-blue mb-2">CAFTA-DR</h4>
+                            <p class="text-sm text-gray-600">Acordo de Livre Comércio que gerou aumento de 85% no comércio bilateral desde 2006</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-un-dark-blue mb-2">Segurança</h4>
+                            <p class="text-sm text-gray-600">Cooperação no combate ao narcotráfico e crime organizado transnacional</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-un-dark-blue mb-2">Programas de Cooperação</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• Aliança para a Prosperidade - $4.2 bilhões em investimentos</li>
+                            <li>• Iniciativa de Segurança Regional da América Central (CARSI)</li>
+                            <li>• Programas de assistência técnica e capacitação</li>
+                            <li>• Cooperação em matéria migratória</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Relações com UE -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl hover-3d">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-blue-800 to-yellow-400 rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                            EU
+                        </div>
+                        <h3 class="text-3xl font-bold text-un-dark-blue">União Europeia</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <span class="diplomacy-badge bg-gradient-to-r from-blue-800 to-yellow-400">Acordo de Associação</span>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        A União Europeia mantém um Acordo de Associação com a América Central que inclui diálogo político, 
+                        cooperação e comércio, promovendo o desenvolvimento sustentável e a integração regional.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-un-dark-blue mb-2">Comércio</h4>
+                            <p class="text-sm text-gray-600">Segundo maior parceiro comercial da região, com fluxos de $15 bilhões anuais</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-un-dark-blue mb-2">Cooperação</h4>
+                            <p class="text-sm text-gray-600">€2.4 bilhões em programas de desenvolvimento 2021-2027</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-un-dark-blue mb-2">Áreas de Cooperação</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• Desenvolvimento económico sustentável</li>
+                            <li>• Estado de Direito e governança</li>
+                            <li>• Adaptação às mudanças climáticas</li>
+                            <li>• Coesão social e redução da desigualdade</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relações com outros países -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- México -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-3d">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-600 to-red-600 rounded-full flex items-center justify-center text-white text-lg mr-3">
+                            MX
+                        </div>
+                        <h4 class="text-xl font-bold text-un-dark-blue">México</h4>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Relações históricas e culturais, cooperação em segurança e desenvolvimento fronteiriço</p>
+                    <div class="bg-green-50 p-3 rounded-lg">
+                        <p class="text-xs text-green-700">Plano de Desenvolvimento Integral - $30 bilhões em investimentos</p>
+                    </div>
+                </div>
+
+                <!-- China -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-3d">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-yellow-600 rounded-full flex items-center justify-center text-white text-lg mr-3">
+                            CN
+                        </div>
+                        <h4 class="text-xl font-bold text-un-dark-blue">China</h4>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Crescente presença económica através de investimentos em infraestrutura e comércio</p>
+                    <div class="bg-red-50 p-3 rounded-lg">
+                        <p class="text-xs text-red-700">Iniciativa Cinturão e Rota - Projetos de infraestrutura</p>
+                    </div>
+                </div>
+
+                <!-- Brasil -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-3d">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-600 to-yellow-600 rounded-full flex items-center justify-center text-white text-lg mr-3">
+                            BR
+                        </div>
+                        <h4 class="text-xl font-bold text-un-dark-blue">Brasil</h4>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Cooperação técnica, comércio e parcerias em desenvolvimento social</p>
+                    <div class="bg-blue-50 p-3 rounded-lg">
+                        <p class="text-xs text-blue-700">Programas de cooperação sul-sul em agricultura e saúde</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Política Externa -->
+    <section id="politica" class="py-28 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-black mb-6 gradient-text">POLÍTICA EXTERNA</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    As políticas externas dos países centro-americanos são moldadas por suas realidades históricas, 
+                    económicas e geopolíticas, com enfoques diversos que vão da neutralidade ativa ao alinhamento estratégico
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 mb-20">
+                <!-- Neutralidade Ativa -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-3xl font-bold text-un-dark-blue mb-6">Neutralidade Ativa</h3>
+                    
+                    <div class="mb-6">
+                        <span class="diplomacy-badge bg-gradient-to-r from-blue-600 to-indigo-600">Costa Rica</span>
+                        <span class="diplomacy-badge bg-gradient-to-r from-green-600 to-blue-600 ml-2">Panamá</span>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        A Costa Rica e o Panamá adotam políticas de neutralidade ativa, focando na resolução pacífica de conflitos, 
+                        promoção dos direitos humanos e cooperação internacional sem alinhamento militar.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-un-dark-blue mb-2">Costa Rica</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Abolição do exército em 1949</li>
+                                <li>• Centro de
